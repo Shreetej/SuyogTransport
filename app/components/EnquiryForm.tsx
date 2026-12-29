@@ -3,9 +3,10 @@
 import { FormEvent, useState } from "react";
 import { ArrowIcon, CheckIcon } from "./Icons";
 
-const REQUIRED = ["name", "phone", "pickup", "drop"] as const;
+const REQUIRED = ["name", "email", "pickup", "drop"] as const;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export default function EnquiryForm({ waNumber }: { waNumber: string }) {
+export default function EnquiryForm({ email }: { email: string }) {
   const [errors, setErrors] = useState<Record<string, boolean>>({});
   const [sent, setSent] = useState(false);
 
@@ -14,9 +15,8 @@ export default function EnquiryForm({ waNumber }: { waNumber: string }) {
     REQUIRED.forEach((n) => {
       const input = form.elements.namedItem(n) as HTMLInputElement;
       let valid = input.value.trim().length > 0;
-      if (n === "phone") {
-        const raw = input.value.trim();
-        valid = /^[0-9+\s-]{10,15}$/.test(raw) && raw.replace(/\D/g, "").length >= 10;
+      if (n === "email") {
+        valid = EMAIL_RE.test(input.value.trim());
       }
       if (!valid) errs[n] = true;
     });
@@ -36,17 +36,19 @@ export default function EnquiryForm({ waNumber }: { waNumber: string }) {
       return;
     }
     const d = form.elements as unknown as Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>;
-    const msg =
-      `*New enquiry — Suyog Transport*\n` +
+    const subject = `New enquiry — ${d.pickup.value} → ${d.drop.value}`;
+    const body =
+      `New enquiry — Suyog Transport\n\n` +
       `Name: ${d.name.value}\n` +
-      `Phone: ${d.phone.value}\n` +
+      `Email: ${d.email.value}\n` +
       `Pickup: ${d.pickup.value}\n` +
       `Drop: ${d.drop.value}\n` +
       `Service: ${d.service.value}\n` +
       `Vehicle: ${d.vehicle.value}\n` +
       `Details: ${d.message.value || "-"}`;
     setSent(true);
-    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+    window.location.href =
+      `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   function clearErr(name: string) {
@@ -67,7 +69,8 @@ export default function EnquiryForm({ waNumber }: { waNumber: string }) {
           </span>
           <h3>Enquiry received!</h3>
           <p>
-            Thanks — we'll call you back shortly with a quote. We've also opened WhatsApp so you can send it instantly.
+            Thanks — we&apos;ll reply by email shortly with a clear quote. Your email app has opened with
+            the details ready to send.
           </p>
           <a
             href="#top"
@@ -96,18 +99,18 @@ export default function EnquiryForm({ waNumber }: { waNumber: string }) {
             <input type="text" name="name" placeholder="e.g. Rohan Kulkarni" onInput={() => clearErr("name")} />
             <span className="err">Please enter your name.</span>
           </div>
-          <div className={`field${errors.phone ? " error" : ""}`}>
+          <div className={`field${errors.email ? " error" : ""}`}>
             <label>
-              Phone <span className="req">*</span>
+              Email <span className="req">*</span>
             </label>
             <input
-              type="tel"
-              name="phone"
-              placeholder="10-digit mobile"
-              inputMode="numeric"
-              onInput={() => clearErr("phone")}
+              type="email"
+              name="email"
+              placeholder="you@example.com"
+              inputMode="email"
+              onInput={() => clearErr("email")}
             />
-            <span className="err">Enter a valid 10-digit number.</span>
+            <span className="err">Enter a valid email address.</span>
           </div>
           <div className={`field${errors.pickup ? " error" : ""}`}>
             <label>
@@ -164,7 +167,7 @@ export default function EnquiryForm({ waNumber }: { waNumber: string }) {
               Send enquiry
               <ArrowIcon />
             </button>
-            <span className="note">or it opens prefilled on WhatsApp →</span>
+            <span className="note">or it opens prefilled in your email app →</span>
           </div>
         </div>
       </form>

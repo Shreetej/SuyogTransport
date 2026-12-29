@@ -8,22 +8,17 @@ import {
   InstagramIcon,
   LayersIcon,
   MailIcon,
-  PhoneIcon,
   PinIcon,
   RupeeIcon,
   ShieldIcon,
   TruckIcon,
   WarehouseIcon,
-  WhatsAppIcon,
 } from "./components/Icons";
 import ImageSlot from "./components/ImageSlot";
 import Nav from "./components/Nav";
 import RevealController from "./components/Reveal";
 import RouteTicker from "./components/RouteTicker";
 
-const PHONE_DISPLAY = "+91 9820467270";
-const PHONE_TEL = "+919820467270";
-const WA = "919820467270";
 const EMAIL = "ghodekartukaram@gmail.com";
 const ADDRESS = "Sector 10, Nerul, Navi Mumbai 400706";
 
@@ -110,7 +105,7 @@ const DISTRICTS = [
 ];
 
 const STEPS = [
-  { n: 1, title: "Tell us your load", desc: "Share pickup & drop, goods type and rough weight — by call, WhatsApp or the form." },
+  { n: 1, title: "Tell us your load", desc: "Share pickup & drop, goods type and rough weight — by email or the quote form." },
   { n: 2, title: "Get a clear quote", desc: "We recommend the right vehicle and give you an honest, all-in price. No hidden charges." },
   { n: 3, title: "We pick up on time", desc: "Our driver reaches your point on schedule, loads carefully and heads out." },
   { n: 4, title: "Delivered & confirmed", desc: "Stay updated through the trip and get a confirmation on safe doorstep delivery." },
@@ -120,7 +115,7 @@ const WHY = [
   { Icon: ClockIcon, title: "On-time, every time", desc: "98% of pickups happen within the promised window — we plan routes around local traffic." },
   { Icon: ShieldIcon, title: "Goods handled safely", desc: "Trained crew, proper tie-downs and the right body type so your cargo arrives the way it left." },
   { Icon: RupeeIcon, title: "Transparent pricing", desc: "One clear quote up front. No surprise detention, loading or \"diesel\" charges at the end." },
-  { Icon: PhoneIcon, title: "Always reachable", desc: "Call or WhatsApp 8am–9pm, Mon–Sat. A real person answers and tracks your trip." },
+  { Icon: MailIcon, title: "Always reachable", desc: "Email us any day, 8am–9pm, Mon–Sat. A real person replies and tracks your trip." },
 ];
 
 const TESTIMONIALS = [
@@ -132,13 +127,13 @@ const TESTIMONIALS = [
   },
   {
     av: "SP",
-    text: "Booked a tempo on WhatsApp at 9pm, it was at my door by 8am for a house shift in Kharghar. The crew handled everything carefully.",
+    text: "Emailed my details at 9pm and the tempo was at my door by 8am for a house shift in Kharghar. The crew handled everything carefully.",
     name: "Sneha Patil",
     role: "Home relocation, Navi Mumbai",
   },
   {
     av: "AM",
-    text: "We send machinery parts to Pune every week. Suyog gives us one clear price and the driver always calls before reaching. Very reliable.",
+    text: "We send machinery parts to Pune every week. Suyog gives us one clear price and the team always emails an update before reaching. Very reliable.",
     name: "Amit Mehta",
     role: "Manufacturing, Tarapur MIDC",
   },
@@ -159,16 +154,16 @@ export default function Page() {
             <span>NOW SERVING&nbsp;&nbsp;NAVI MUMBAI · THANE · PALGHAR · PUNE</span>
           </div>
           <div className="tb-right">
-            <a href={`tel:${PHONE_TEL}`}>
-              <PhoneIcon />
-              {PHONE_DISPLAY}
+            <a href={`mailto:${EMAIL}`}>
+              <MailIcon />
+              {EMAIL}
             </a>
             <a href="#enquiry">Open · Mon–Sat 8am–9pm</a>
           </div>
         </div>
       </div>
 
-      <Nav phone={PHONE_TEL} />
+      <Nav email={EMAIL} />
 
       <main id="top">
         {/* HERO */}
@@ -196,11 +191,11 @@ export default function Page() {
                       <ArrowIcon />
                     </a>
                     <a
-                      href={`https://wa.me/${WA}?text=${encodeURIComponent("Hi Suyog Transport, I'd like a quote")}`}
-                      className="btn btn-wa"
+                      href={`mailto:${EMAIL}?subject=${encodeURIComponent("Quote request — Suyog Transport")}`}
+                      className="btn btn-ghost"
                     >
-                      <WhatsAppIcon />
-                      WhatsApp now
+                      <MailIcon />
+                      Email us
                     </a>
                   </div>
                   <div className="hero-trust">
@@ -437,8 +432,8 @@ export default function Page() {
                 </h2>
               </div>
               <p className="lead reveal d2">
-                We're a local operator, not a faceless aggregator. You get a name, a number, and someone who picks
-                up the phone.
+                We're a local operator, not a faceless aggregator. You get a name, an inbox, and someone who
+                actually replies.
               </p>
             </div>
             <div className="why-grid">
@@ -498,40 +493,31 @@ export default function Page() {
                 </h2>
                 <p className="lead reveal d2">
                   Fill the form and we'll get back with a clear price, usually within the hour during working
-                  times. Prefer to talk? Call or WhatsApp us directly.
+                  times. Prefer email? Write to us directly.
                 </p>
                 <div className="cta-contacts reveal d3">
-                  <a href={`tel:${PHONE_TEL}`}>
-                    <span className="ic">
-                      <PhoneIcon />
-                    </span>
-                    <div>
-                      <b>{PHONE_DISPLAY}</b>
-                      <small>Call us · Mon–Sat 8am–9pm</small>
-                    </div>
-                  </a>
-                  <a href={`https://wa.me/${WA}`}>
-                    <span className="ic">
-                      <WhatsAppIcon />
-                    </span>
-                    <div>
-                      <b>Chat on WhatsApp</b>
-                      <small>Send your pickup &amp; drop details</small>
-                    </div>
-                  </a>
                   <a href={`mailto:${EMAIL}`}>
                     <span className="ic">
                       <MailIcon />
                     </span>
                     <div>
                       <b>{EMAIL}</b>
-                      <small>Email for bulk &amp; contracts</small>
+                      <small>Email us · quotes, bulk &amp; contracts</small>
+                    </div>
+                  </a>
+                  <a href="#top">
+                    <span className="ic">
+                      <PinIcon />
+                    </span>
+                    <div>
+                      <b>{ADDRESS}</b>
+                      <small>Open Mon–Sat · 8am–9pm</small>
                     </div>
                   </a>
                 </div>
               </div>
 
-              <EnquiryForm waNumber={WA} />
+              <EnquiryForm email={EMAIL} />
             </div>
           </div>
         </section>
@@ -571,9 +557,6 @@ export default function Page() {
             <div className="foot-col">
               <h4>Reach us</h4>
               <p className="ln">
-                <PhoneIcon /> {PHONE_DISPLAY}
-              </p>
-              <p className="ln">
                 <MailIcon /> {EMAIL}
               </p>
               <p className="ln">
@@ -587,14 +570,11 @@ export default function Page() {
           <div className="foot-bottom">
             <span>© 2026 Suyog Transport. All rights reserved.</span>
             <div className="socials">
-              <a href={`https://wa.me/${WA}`} aria-label="WhatsApp">
-                <WhatsAppIcon />
+              <a href={`mailto:${EMAIL}`} aria-label="Email">
+                <MailIcon />
               </a>
               <a href="#" aria-label="Instagram">
                 <InstagramIcon />
-              </a>
-              <a href={`tel:${PHONE_TEL}`} aria-label="Call">
-                <PhoneIcon />
               </a>
             </div>
           </div>
@@ -604,16 +584,12 @@ export default function Page() {
       {/* FLOATING ACTIONS */}
       <div className="floats">
         <a
-          href={`https://wa.me/${WA}?text=${encodeURIComponent("Hi Suyog Transport, I'd like a quote")}`}
-          className="fab wa"
-          aria-label="WhatsApp"
+          href={`mailto:${EMAIL}?subject=${encodeURIComponent("Quote request — Suyog Transport")}`}
+          className="fab call"
+          aria-label="Email us"
         >
           <span className="ripple" />
-          <WhatsAppIcon />
-        </a>
-        <a href={`tel:${PHONE_TEL}`} className="fab call" aria-label="Call">
-          <span className="ripple" />
-          <PhoneIcon />
+          <MailIcon />
         </a>
       </div>
     </>

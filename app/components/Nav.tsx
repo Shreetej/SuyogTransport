@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PhoneIcon } from "./Icons";
+import { MailIcon } from "./Icons";
 
 const LINKS = [
   ["#services", "Services"],
@@ -11,7 +11,7 @@ const LINKS = [
   ["#why", "Why us"],
 ] as const;
 
-export default function Nav({ phone }: { phone: string }) {
+export default function Nav({ email }: { email: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -46,9 +46,9 @@ export default function Nav({ phone }: { phone: string }) {
             ))}
           </nav>
           <div className="nav-cta">
-            <a href={`tel:${phone}`} className="btn btn-ghost nav-call">
-              <PhoneIcon />
-              Call
+            <a href={`mailto:${email}`} className="btn btn-ghost nav-call">
+              <MailIcon />
+              Email
             </a>
             <a href="#enquiry" className="btn btn-primary">
               Get a quote
@@ -75,8 +75,8 @@ export default function Nav({ phone }: { phone: string }) {
         <a href="#enquiry" className="btn btn-primary" onClick={close}>
           Get a free quote
         </a>
-        <a href={`https://wa.me/${phone.replace(/\D/g, "")}`} className="btn btn-wa" onClick={close}>
-          WhatsApp us
+        <a href={`mailto:${email}`} className="btn btn-dark" onClick={close}>
+          Email us
         </a>
       </nav>
     </>
